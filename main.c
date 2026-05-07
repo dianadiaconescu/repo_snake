@@ -78,7 +78,7 @@ static inline void place_food( Grid_Type grid[D][D], const int snake_size)
         {
             for(size_t x=0; x<D; ++x)
             {
-                if(grid[y][x]=Grid_Empty){
+                if(grid[y][x]==Grid_Empty){
                     points[len].x=x;
                     points[len].y=y;
                     ++len;
@@ -237,6 +237,11 @@ int main(void)
                                 grid[y][x]=Grid_Empty;
                             }
                         }
+                        snake2_eats_snake=0;
+                        snake_eats_snake2=0;
+
+                        grow_counter_1=0;
+                        grow_counter_2=0;
 
                         grid[snake_head.y][snake_head.x]=snake_direction;
                         grid[snake2_head.y][snake2_head.x] = snake2_direction;
@@ -302,22 +307,37 @@ int main(void)
                     ///////////////////////////////////////////////////////////////////   
                     if(frame_count % 30 == 0)
                     {   
-                        
                         //ii plimba capul
                         grid[snake_head.y][snake_head.x]=snake_direction;//Update the grid with the new direction of the snake head
                         snake_head=point_plus_direction(snake_head, snake_direction);//Move the snake head in the direction it's moving
                          // 1. muți capul la al doilea
                         
-                        Point next1 = point_plus_direction(snake_head, snake_direction);
-                        Point next2 = point_plus_direction(snake2_head, snake2_direction);
+                        //Point next1 = point_plus_direction(snake_head, snake_direction);
+                        //Point next2 = point_plus_direction(snake2_head, snake2_direction);
 
-                        if(next1.x == next2.x && next1.y == next2.y)
+                        //if(next1.x == next2.x && next1.y == next2.y)
+                        //{
+                            //current_scene=Scene_Draw;
+                            //frame_count=1;
+                        //}
+                        if(snake_head.x == snake2_head.x && snake_head.y == snake2_head.y)
                         {
                             current_scene=Scene_Draw;
                             frame_count=1;
                         }
+                        /*
+                        snake_eats_snake2 = 0;
+
+                        if(grid[snake_head.y][snake_head.x] >= Grid2_North &&
+                        grid[snake_head.y][snake_head.x] <= Grid2_West)
+                        {
+                            snake_eats_snake2 = 1;
+                        } 
+                            */
                         
+
                         
+                        /*
                         if(grid[next1.y][next1.x] >= Grid2_North && grid[next1.y][next1.x] <= Grid2_West)
                         {
                             snake_eats_snake2=1;
@@ -328,6 +348,7 @@ int main(void)
                             
                             snake2_eats_snake=1;
                         }
+                            */
                         //////////////////
                         if(!snake2_eats_snake)
                         {
@@ -379,6 +400,7 @@ int main(void)
                                 case Grid2_West:
                                 {
                                     //if(snake_e)
+                                snake_eats_snake2 = 1;
                                 grow_counter_1 += snake2_size;
                                 if(snake_size==D*D)
                                     {
@@ -410,6 +432,7 @@ int main(void)
                                 case Grid_Empty:{
                                     if(grow_counter_1>0){
                                         grow_counter_1--;
+                                        snake_size++;
                                     }
                                     else
                                     {
@@ -426,6 +449,9 @@ int main(void)
 
                             }
                         }
+                        
+
+                        
                         
                         if(!snake2_eats_snake)
                         {
@@ -467,6 +493,7 @@ int main(void)
                                     case Grid_East:
                                     case Grid_West:
                                     {
+                                        snake2_eats_snake = 1;
                                         grow_counter_2 += snake_size;
                                         /*if(snake2_size==D*D)
                                             {
@@ -510,6 +537,7 @@ int main(void)
                                         if(grow_counter_2>0)
                                         {
                                             grow_counter_2--;
+                                            snake2_size++;
                                         }
                                         /*
                                         else
@@ -540,9 +568,7 @@ int main(void)
                             }
                         }
                         
-
-
-                        
+  
                     }
                                 
 
